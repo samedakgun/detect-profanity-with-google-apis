@@ -1,0 +1,13 @@
+# config.py.example
+"""
+Proje için örnek yapılandırma ayarları.
+Bu dosyayı `config.py` olarak kopyalayın ve kendi değerlerinizle doldurun.
+"""
+
+# Google Cloud API anahtar dosyasının yolu
+# Kendi Google Cloud servis hesabı anahtarınızın JSON dosyasının yolunu belirtin.
+GOOGLE_API_KEY_PATH = 'path/to/your/google_api_connection.json'
+
+# Küfür tespiti modelinin ve vektörleştiricinin yolları
+SWEAR_MODEL_PATH = 'models/model.joblib'
+SWEAR_VECTORIZER_PATH = 'models/vectorizer.joblib'

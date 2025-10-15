@@ -1,0 +1,10 @@
+# Google Cloud Services
+google-cloud-speech
+google-cloud-translate
+
+# Audio Processing
+pydub
+
+# Machine Learning Model
+joblib
+scikit-learn

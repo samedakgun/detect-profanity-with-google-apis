@@ -1,11 +1,20 @@
 import joblib
+from config import SWEAR_MODEL_PATH, SWEAR_VECTORIZER_PATH
 
 
-def load_model_and_vectorizer(model_path='models/model.joblib', vectorizer_path='models/vectorizer.joblib'):
-    # Model ve vektörleştiriciyi yükler
-    model = joblib.load(model_path)
-    vectorizer = joblib.load(vectorizer_path)
-    return model, vectorizer
+def load_model_and_vectorizer():
+    """
+    Kaydedilmiş modeli ve vektörleştiriciyi yükler.
+    Dosya bulunamazsa hata verir.
+    """
+    try:
+        model = joblib.load(SWEAR_MODEL_PATH)
+        vectorizer = joblib.load(SWEAR_VECTORIZER_PATH)
+        return model, vectorizer
+    except FileNotFoundError as e:
+        raise FileNotFoundError(f"Model veya vektörleştirici dosyası bulunamadı: {e.filename}")
+    except Exception as e:
+        raise RuntimeError(f"Model yüklenirken bir hata oluştu: {e}")
 
 
 def predict_profanity(text, model, vectorizer):
